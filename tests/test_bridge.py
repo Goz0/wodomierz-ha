@@ -49,6 +49,7 @@ def test_discovery_and_state_for_chosen_meter():
     assert total["device_class"] == "water" and total["state_class"] == "total_increasing"
     assert total["unit_of_measurement"] == "m³" and total["availability_topic"] == AVAIL
     assert total["device"]["name"] == "Wodomierz 12345678" and total["name"] == "Stan licznika"
+    assert total["default_entity_id"] == "sensor.wodomierz_12345678_total" and "object_id" not in total
     assert {c.split("/")[2] for c in cfgs} >= {"wodomierz_12345678_signal", "wodomierz_12345678_range",
                                                "wodomierz_12345678_rssi", "wodomierz_12345678_last_frame",
                                                "wodomierz_receiver_state", "wodomierz_receiver_heard"}

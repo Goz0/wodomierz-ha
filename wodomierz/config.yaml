@@ -1,5 +1,5 @@
 name: Wodomierz
-version: "1.0.0"
+version: "1.0.1"
 slug: wodomierz
 description: Odczyt wodomierzy W-MBus (IZAR, T1) przez RTL-SDR – stan licznika, sygnał i zasięg jako encje Home Assistant (MQTT)
 url: https://github.com/Goz0/wodomierz-ha

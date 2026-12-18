@@ -23,7 +23,7 @@ from wodomierz_core.decoders import decode_any
 
 log = logging.getLogger("wodomierz.ha")
 
-ADDON_VERSION = "1.0.0"
+ADDON_VERSION = "1.0.1"
 BASE = "wodomierz"
 AVAIL = f"{BASE}/status"
 DEDUP_S = 2.0                  # rtl_wmbus podaje tę samą ramkę z dwóch algorytmów - jedna wystarczy
@@ -129,6 +129,10 @@ class Bridge:
         m = self.meters.get(mid)
         if m is None:
             if not res.has_value:          # zaszyfrowany / bez stanu - nie tworzymy encji
+                if not h.get("warned"):
+                    h["warned"] = True
+                    log.warning("Licznik %s słyszany, ale bez odczytanego stanu (%s, %s) - encje nie powstaną",
+                                mid.upper(), res.status, res.detail or res.driver or "nieznany typ")
                 return False
             m = self.meters[mid] = Meter(mid)
             m.watch.reset(now)
@@ -208,7 +212,7 @@ class Bridge:
                 "sw_version": ADDON_VERSION, "via_device": "wodomierz_receiver"}
 
     def _entity(self, comp: str, uid: str, name: str, value_tpl: str, dev: dict, state_topic: str, **extra) -> None:
-        cfg = {"name": name, "unique_id": uid, "object_id": uid, "state_topic": state_topic,
+        cfg = {"name": name, "unique_id": uid, "default_entity_id": f"{comp}.{uid}", "state_topic": state_topic,
                "value_template": value_tpl, "availability_topic": AVAIL, "device": dev,
                "origin": {"name": "Wodomierz (Home Assistant add-on)", "sw_version": ADDON_VERSION,
                           "support_url": "https://github.com/Goz0/wodomierz-ha"}}

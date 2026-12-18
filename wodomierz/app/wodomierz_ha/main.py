@@ -136,6 +136,9 @@ def main() -> int:
                         format="%(asctime)s %(levelname)s %(message)s", datefmt="%Y-%m-%d %H:%M:%S", stream=sys.stdout)
     log.info("Wodomierz – dodatek Home Assistant %s · autor: Krzysztof Woźny", ADDON_VERSION)
     log.info("Liczniki: %s", "wszystkie słyszane" if o.all_meters else ", ".join(m.upper() for m in o.meters) or "brak")
+    if not o.all_meters and not o.meters:
+        log.warning("Lista liczników jest pusta - encje nie zostaną utworzone. Wpisz numer licznika w Konfiguracji "
+                    "(pole Liczniki) albo włącz „Wszystkie słyszane liczniki”. Słyszane liczniki pojawią się w logu.")
     holder = {}
     m = Mqtt(lambda: holder.get("b"))
     bridge = Bridge(o, m.publish)
