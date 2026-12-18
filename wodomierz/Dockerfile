@@ -1,4 +1,4 @@
-# Wodomierz – dodatek Home Assistant (autor: Krzysztof Woźny, AJU POLAND)
+# Wodomierz – dodatek Home Assistant (autor: Krzysztof Woźny)
 # Tor odbioru jak w programie Wodomierz 1.0 i w dodatku wmbusmeters:
 #   librtlsdr  steve-m/librtlsdr (osmocom rtl-sdr 2.0.3)  commit 797f8143266d983c56d8f35d2d442527529dd8a5
 #   rtl_wmbus  xaelsouth/rtl-wmbus 1.1.0                    commit 34684e655df70867ac86e799561ec6512c45be0a
@@ -41,6 +41,6 @@ LABEL \
     io.hass.description="Odczyt wodomierzy W-MBus przez RTL-SDR" \
     io.hass.type="app" \
     io.hass.arch="aarch64|amd64" \
-    maintainer="Krzysztof Woźny (AJU POLAND)"
+    maintainer="Krzysztof Woźny"
 
 CMD ["/run.sh"]

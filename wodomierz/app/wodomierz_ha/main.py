@@ -134,7 +134,7 @@ def main() -> int:
     o = load_options()
     logging.basicConfig(level=getattr(logging, o.log_level.upper(), logging.INFO),
                         format="%(asctime)s %(levelname)s %(message)s", datefmt="%Y-%m-%d %H:%M:%S", stream=sys.stdout)
-    log.info("Wodomierz – dodatek Home Assistant %s · autor: Krzysztof Woźny (AJU POLAND)", ADDON_VERSION)
+    log.info("Wodomierz – dodatek Home Assistant %s · autor: Krzysztof Woźny", ADDON_VERSION)
     log.info("Liczniki: %s", "wszystkie słyszane" if o.all_meters else ", ".join(m.upper() for m in o.meters) or "brak")
     holder = {}
     m = Mqtt(lambda: holder.get("b"))

@@ -4,7 +4,7 @@ Odczyt wodomierzy **Wireless M-Bus (T1)** – przede wszystkim **Diehl / Sappel 
 **RTL-SDR** podłączonym do komputera z Home Assistant. Dodatek tworzy encje przez **MQTT** (automatycznie,
 MQTT discovery): stan licznika i informacje o odbiorze, jak w programie Wodomierz na Windows.
 
-Autor: **Krzysztof Woźny (AJU POLAND)**.
+Autor: **Krzysztof Woźny**.
 
 ## Encje (dla każdego licznika)
 

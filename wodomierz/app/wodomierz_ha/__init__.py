@@ -1,1 +1,1 @@
-"""Wodomierz – dodatek Home Assistant (autor: Krzysztof Woźny, AJU POLAND)."""
+"""Wodomierz – dodatek Home Assistant (autor: Krzysztof Woźny)."""

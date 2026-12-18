@@ -15,7 +15,7 @@
 Wymagane: odbiornik RTL-SDR (RTL2832U) podłączony do komputera z Home Assistant OS (amd64 lub aarch64),
 dodatek **Mosquitto broker** i integracja **MQTT**. Instrukcja: [wodomierz/DOCS.md](wodomierz/DOCS.md).
 
-Autor: Krzysztof Woźny (AJU POLAND) · licencja GPL-3.0-or-later (dekoder IZAR na podstawie wmbusmeters).
+Autor: Krzysztof Woźny · licencja GPL-3.0-or-later (dekoder IZAR na podstawie wmbusmeters).
 
 ## Dla programisty
 

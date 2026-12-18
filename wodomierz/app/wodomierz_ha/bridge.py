@@ -240,7 +240,7 @@ class Bridge:
         m.discovered = True
 
     def _discover_bridge(self) -> None:
-        dev = {"identifiers": ["wodomierz_receiver"], "name": self.n["bridge"], "manufacturer": "AJU POLAND",
+        dev = {"identifiers": ["wodomierz_receiver"], "name": self.n["bridge"], "manufacturer": "Wodomierz",
                "model": f"RTL-SDR · rtl_sdr | rtl_wmbus · {self.o.frequency_mhz:g} MHz",
                "sw_version": ADDON_VERSION}
         t = f"{BASE}/receiver/state"
