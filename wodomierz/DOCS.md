@@ -22,6 +22,15 @@ Urządzenie **Wodomierz – odbiornik**: **Stan odbiornika** (`listening` / `err
 **Słyszane liczniki** – liczba liczników w zasięgu, a w atrybutach ich numery, producent, ostatni stan
 i poziom sygnału (stąd wziąć numer do ustawień).
 
+## Dlaczego powstał ten dodatek
+
+Licznik był wcześniej odczytywany dodatkiem **wmbusmeters** w Home Assistant. Ramki z licznika docierały,
+ale w tej konfiguracji **dekoder `izar` nie odczytywał ich prawidłowo** (z doświadczenia autora, 2026).
+Dodatek Wodomierz ma własny dekoder ramek IZAR, sprawdzony na ramkach tego licznika, oraz dodatkowe
+informacje o odbiorze: sygnał, zasięg i poziom sygnału.
+
+Dodatek nie wymaga wmbusmeters – oba nie mogą jednocześnie korzystać z tego samego odbiornika.
+
 ## Sprawdzony sprzęt
 
 Dodatek powstał i jest używany z takim zestawem:
