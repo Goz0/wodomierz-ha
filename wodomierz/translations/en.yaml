@@ -1,0 +1,27 @@
+configuration:
+  meters:
+    name: Meters
+    description: IDs of the meters to read (8 characters from the label, e.g. 12345678). Empty = none – IDs of meters heard are in the log and in the "Meters heard" entity.
+  all_meters:
+    name: All meters heard
+    description: Create entities for every meter with a reading that the receiver hears (also neighbours').
+  frequency_mhz:
+    name: Tuning frequency [MHz]
+    description: As in the wmbusmeters add-on – 868.625 (rtl_wmbus -s listens on the T1 channel 868.95 MHz).
+  gain:
+    name: Gain [dB]
+    description: rtl_sdr -g (default 40, as in Home Assistant).
+  ppm:
+    name: Frequency correction [ppm]
+    description: rtl_sdr -p; usually 0.
+  device_index:
+    name: Receiver index
+    description: rtl_sdr -d; 0 = first RTL-SDR receiver.
+  publish_interval:
+    name: Range refresh [s]
+    description: How often to update range and signal, also when no frames arrive.
+  language:
+    name: Entity name language
+    description: pl – Polish, en – English.
+  log_level:
+    name: Log level

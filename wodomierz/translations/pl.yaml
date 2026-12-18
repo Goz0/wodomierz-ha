@@ -1,0 +1,27 @@
+configuration:
+  meters:
+    name: Liczniki
+    description: Numery liczników do odczytu (8 znaków z naklejki, np. 12345678). Puste = żaden – numery słyszanych liczników są w logu i w encji „Słyszane liczniki”.
+  all_meters:
+    name: Wszystkie słyszane liczniki
+    description: Twórz encje dla każdego licznika ze stanem, który usłyszy odbiornik (także sąsiadów).
+  frequency_mhz:
+    name: Częstotliwość strojenia [MHz]
+    description: Jak w dodatku wmbusmeters – 868.625 (rtl_wmbus -s słucha kanału T1 868,95 MHz).
+  gain:
+    name: Wzmocnienie [dB]
+    description: rtl_sdr -g (domyślnie 40, jak w Home Assistant).
+  ppm:
+    name: Korekta częstotliwości [ppm]
+    description: rtl_sdr -p; zwykle 0.
+  device_index:
+    name: Numer odbiornika
+    description: rtl_sdr -d; 0 = pierwszy odbiornik RTL-SDR.
+  publish_interval:
+    name: Odświeżanie zasięgu [s]
+    description: Co ile sekund aktualizować zasięg i sygnał, także gdy ramki nie przychodzą.
+  language:
+    name: Język nazw encji
+    description: pl – polski, en – angielski.
+  log_level:
+    name: Poziom logu

@@ -1,0 +1,36 @@
+name: Wodomierz
+version: "1.0.0"
+slug: wodomierz
+description: Odczyt wodomierzy W-MBus (IZAR, T1) przez RTL-SDR – stan licznika, sygnał i zasięg jako encje Home Assistant (MQTT)
+url: https://github.com/Goz0/wodomierz-ha
+arch:
+  - amd64
+  - aarch64
+init: false
+startup: application
+boot: auto
+usb: true
+udev: true
+services:
+  - mqtt:need
+options:
+  meters: []
+  all_meters: false
+  frequency_mhz: 868.625
+  gain: 40
+  ppm: 0
+  device_index: 0
+  publish_interval: 30
+  language: pl
+  log_level: info
+schema:
+  meters:
+    - match(^[0-9A-Fa-f]{8}$)?
+  all_meters: bool
+  frequency_mhz: float(868.5,868.7)
+  gain: float(0,50)
+  ppm: int(-100,100)
+  device_index: int(0,9)
+  publish_interval: int(5,600)
+  language: list(pl|en)
+  log_level: list(debug|info|warning|error)

@@ -1,0 +1,19 @@
+name: Testy
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: rtl_wmbus ze źródeł (jak w Dockerfile)
+        run: |
+          git clone https://github.com/xaelsouth/rtl-wmbus.git /tmp/rtl-wmbus
+          cd /tmp/rtl-wmbus && git checkout 34684e655df70867ac86e799561ec6512c45be0a && make release
+      - run: pip install pytest "paho-mqtt>=2.0,<3"
+      - run: python -m pytest -q tests
+        env:
+          RTL_WMBUS: /tmp/rtl-wmbus/build/rtl_wmbus
+          RTL_WMBUS_SAMPLES: /tmp/rtl-wmbus/samples
