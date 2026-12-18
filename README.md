@@ -12,6 +12,9 @@
    `https://github.com/Goz0/wodomierz-ha` (albo kliknij przycisk powyżej).
 2. Zainstaluj **Wodomierz**, wpisz numer licznika w konfiguracji i uruchom.
 
+Sprawdzony sprzęt: odbiornik **RTL-SDR RTL2832U z tunerem Fitipower FC0013** (USB `0bda:2838`) i wodomierz
+**Diehl Metering (Sappel) z nadajnikiem IZAR** (W-MBus T1, sterownik `izar`), Home Assistant OS w Proxmox.
+
 Wymagane: odbiornik RTL-SDR (RTL2832U) podłączony do komputera z Home Assistant OS (amd64 lub aarch64),
 dodatek **Mosquitto broker** i integracja **MQTT**. Instrukcja: [wodomierz/DOCS.md](wodomierz/DOCS.md).
 

@@ -22,6 +22,21 @@ Urządzenie **Wodomierz – odbiornik**: **Stan odbiornika** (`listening` / `err
 **Słyszane liczniki** – liczba liczników w zasięgu, a w atrybutach ich numery, producent, ostatni stan
 i poziom sygnału (stąd wziąć numer do ustawień).
 
+## Sprawdzony sprzęt
+
+Dodatek powstał i jest używany z takim zestawem:
+
+| | |
+|---|---|
+| **Odbiornik USB** | RTL-SDR na układzie **Realtek RTL2832U** z tunerem **Fitipower FC0013** (popularny tani odbiornik DVB-T w formie „pendrive'a”); identyfikator USB `0bda:2838` (Realtek RTL2838UHIDIR) |
+| **Licznik** | wodomierz **Diehl Metering (Sappel)** z nadajnikiem radiowym **IZAR** – Wireless M-Bus, tryb **T1** (868,95 MHz), protokół PRIOS bez klucza AES; w Home Assistant / wmbusmeters sterownik `izar`; nadaje co ok. **9 s** |
+| **Home Assistant** | Home Assistant OS w maszynie wirtualnej **Proxmox** (amd64), odbiornik przekazany do maszyny przez *Hardware → Add → USB Device* |
+
+Uwagi do tunera **FC0013**: działa poprawnie na 868 MHz z biblioteką **librtlsdr 2.0.x** (steve-m/osmocom) –
+tę samą wersję kompiluje dodatek. Starsze wersje biblioteki (0.9.x) dawały z FC0013 wyraźnie mniejszy zasięg.
+Inne odbiorniki RTL2832U (np. z tunerem R820T/R828D, RTL-SDR Blog V3/V4) też powinny działać – nie były
+testowane.
+
 ## Instalacja
 
 1. Zainstaluj i uruchom dodatek **Mosquitto broker** oraz integrację **MQTT** (jeśli jeszcze ich nie masz).
